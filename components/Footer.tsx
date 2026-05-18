@@ -17,39 +17,40 @@ export default function Footer() {
     <footer className="bg-charcoal px-8 md:px-16 pt-20 pb-10">
       <div className="max-w-7xl mx-auto">
         {/* Top row */}
-        <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr] gap-14 pb-16 border-b border-warm-white/10">
-          {/* Brand */}
+        <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr] gap-14 pb-16 border-b border-warm-white/8">
           <div>
-            <p className="font-cormorant text-[1.5rem] font-medium tracking-[0.22em] text-warm-white uppercase mb-5">
+            <p className="font-cormorant text-[1.4rem] font-medium tracking-[0.3em] text-warm-white uppercase mb-2">
               Mercer
             </p>
-            <p className="font-outfit text-[0.82rem] text-warm-white/45 leading-[1.9] max-w-xs">
+            <p className="font-outfit text-[0.56rem] tracking-[0.3em] uppercase text-gold/60 mb-6">
+              Interior Design
+            </p>
+            <p className="font-outfit text-[0.8rem] text-warm-white/35 leading-[1.9] max-w-xs">
               Interior design of uncommon intention. San Francisco, since 2009.
             </p>
-            <div className="flex gap-5 mt-8">
-              {["Instagram", "Pinterest", "LinkedIn"].map((platform) => (
+            <div className="flex gap-6 mt-8">
+              {["Instagram", "Pinterest", "LinkedIn"].map((p) => (
                 <a
-                  key={platform}
+                  key={p}
                   href="#"
-                  className="font-outfit text-[0.6rem] tracking-[0.2em] uppercase text-warm-white/35 hover:text-warm-white/80 transition-colors duration-200"
+                  className="font-outfit text-[0.58rem] tracking-[0.22em] uppercase text-warm-white/28 hover:text-warm-white/65 transition-colors duration-300"
                 >
-                  {platform}
+                  {p}
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Studio links */}
           <div>
-            <p className="font-outfit text-[0.58rem] tracking-[0.3em] uppercase text-warm-white/30 mb-6">
+            <p className="font-outfit text-[0.55rem] tracking-[0.32em] uppercase text-warm-white/25 mb-7">
               Studio
             </p>
-            <nav className="flex flex-col gap-3.5">
+            <nav className="flex flex-col gap-4">
               {studioLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="font-outfit text-[0.82rem] text-warm-white/55 hover:text-warm-white transition-colors duration-200"
+                  className="font-outfit text-[0.8rem] text-warm-white/45 hover:text-warm-white/80 transition-colors duration-300"
                 >
                   {link.label}
                 </a>
@@ -57,17 +58,16 @@ export default function Footer() {
             </nav>
           </div>
 
-          {/* Services links */}
           <div>
-            <p className="font-outfit text-[0.58rem] tracking-[0.3em] uppercase text-warm-white/30 mb-6">
+            <p className="font-outfit text-[0.55rem] tracking-[0.32em] uppercase text-warm-white/25 mb-7">
               Services
             </p>
-            <nav className="flex flex-col gap-3.5">
+            <nav className="flex flex-col gap-4">
               {serviceLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="font-outfit text-[0.82rem] text-warm-white/55 hover:text-warm-white transition-colors duration-200"
+                  className="font-outfit text-[0.8rem] text-warm-white/45 hover:text-warm-white/80 transition-colors duration-300"
                 >
                   {link.label}
                 </a>
@@ -76,24 +76,21 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom row */}
+        {/* Bottom */}
         <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <p className="font-outfit text-[0.65rem] text-warm-white/25">
+          <p className="font-outfit text-[0.62rem] text-warm-white/20">
             &copy; {new Date().getFullYear()} Mercer Studio. All rights reserved.
           </p>
           <div className="flex gap-8">
-            <a
-              href="#"
-              className="font-outfit text-[0.65rem] text-warm-white/25 hover:text-warm-white/55 transition-colors duration-200"
-            >
-              Privacy Policy
-            </a>
-            <a
-              href="#"
-              className="font-outfit text-[0.65rem] text-warm-white/25 hover:text-warm-white/55 transition-colors duration-200"
-            >
-              Terms of Service
-            </a>
+            {["Privacy Policy", "Terms of Service"].map((t) => (
+              <a
+                key={t}
+                href="#"
+                className="font-outfit text-[0.62rem] text-warm-white/20 hover:text-warm-white/50 transition-colors duration-300"
+              >
+                {t}
+              </a>
+            ))}
           </div>
         </div>
       </div>

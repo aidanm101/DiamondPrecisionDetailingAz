@@ -21,8 +21,16 @@ const config: Config = {
         cormorant: ["var(--font-cormorant)", "serif"],
         outfit: ["var(--font-outfit)", "sans-serif"],
       },
+      transitionDuration: {
+        "400": "400ms",
+        "500": "500ms",
+        "600": "600ms",
+        "700": "700ms",
+        "800": "800ms",
+        "900": "900ms",
+      },
       animation: {
-        marquee: "marquee 30s linear infinite",
+        marquee: "marquee 32s linear infinite",
       },
       keyframes: {
         marquee: {

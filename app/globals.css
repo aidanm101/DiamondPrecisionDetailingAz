@@ -16,7 +16,11 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Lenis handles smooth scroll */
+}
+
+html.loading {
+  overflow: hidden;
 }
 
 body {
@@ -25,27 +29,67 @@ body {
   font-family: var(--font-outfit);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  cursor: none;
 }
 
-/* Premium thin scrollbar */
+@media (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}
+
+/* Thin luxury scrollbar */
 ::-webkit-scrollbar {
-  width: 3px;
+  width: 2px;
 }
 ::-webkit-scrollbar-track {
-  background: #f7f4ef;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
   background: #b89462;
-  border-radius: 2px;
 }
 
-/* Film grain overlay — adds texture without design cost */
+/* Film grain overlay */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.032;
+  opacity: 0.028;
   pointer-events: none;
-  z-index: 9999;
+  z-index: 9000;
+}
+
+/* Selection */
+::selection {
+  background: #b89462;
+  color: #f7f4ef;
+}
+
+/* Clip-path reveal utility */
+@keyframes clipReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
 }
